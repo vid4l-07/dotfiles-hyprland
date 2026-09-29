@@ -8,6 +8,7 @@ current_file="$script_path/current_theme"
 hyprwallpaper="$HOME/.config/hypr/hyprpaper.conf"
 kitty="$HOME/.config/kitty/color.ini"
 waybar="$HOME/.config/waybar/style.css"
+volume_waybar="$HOME/.config/waybar/volume/style-volume.css"
 waybar_icon="$HOME/.config/waybar/scripts/theme.txt"
 mako="$HOME/.config/mako/config"
 vim="$HOME/.config/nvim/colors/theme.vim"
@@ -63,7 +64,7 @@ for sesion in /run/user/$(id -u)/nvim.*; do
 done
 
 # Generate config files
-for i in "$kitty" "$waybar" "$mako"; do
+for i in "$kitty" "$waybar" "$volume_waybar" "$mako"; do
 	envsubst < "$i.template" > "$i"
 done
 
