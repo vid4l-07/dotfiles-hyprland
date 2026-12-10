@@ -2,9 +2,6 @@
 --- Plugins
 ------------------------------------------------------------
 return{
-  --fzf (archivos) (instalar el paquete fzf desde la terminal)
-  "ibhagwan/fzf-lua",
-
   --Oil
   "stevearc/oil.nvim",
 
@@ -25,6 +22,9 @@ return{
 
   "alvan/vim-closetag",
   "ap/vim-css-color",
+
+  -- Git
+  "https://github.com/tpope/vim-fugitive.git",
 
   -- IA
   "github/copilot.vim", -- :Copilot setup

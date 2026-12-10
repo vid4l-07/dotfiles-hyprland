@@ -74,10 +74,6 @@ bindkey '^[[6~' end-of-buffer-or-history
 bindkey '^[[H' beginning-of-line
 bindkey '^[[F' end-of-line
 
-# Ctrl + J/L
-bindkey '^J' beginning-of-line
-bindkey '^L' end-of-line
-
 # Undo
 bindkey '^U' undo
 

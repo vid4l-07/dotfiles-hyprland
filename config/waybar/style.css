@@ -23,15 +23,15 @@ window#waybar {
 }
 
 #workspaces {
+    border: none;
     background: @bg2;
-    border-radius: 10px;
     margin-left: 10px;
     padding-right: 5px;
     padding-left: 5px;
 }
 
 #workspaces button {
-    padding: 0 1px;
+    padding: 0 2px 0 0;
 	border: none;
 	background: @bg2;
 }
@@ -42,18 +42,15 @@ window#waybar {
 
 #workspaces button.focused {
     color: @yellow;
-    border-radius: 10px;
 }
 
 #workspaces button.urgent {
     color: @green;
-    border-radius: 10px;
 }
 
 #workspaces button:hover {
 	color: @txt;
-	border-color: @bg2;
-    /* border-radius: 5px; */
+    border: none;
 }
 
 #language,

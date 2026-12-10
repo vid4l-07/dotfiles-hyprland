@@ -9,19 +9,17 @@ end
 
 -- vim.o.winborder = "rounded"
 vim.o.winborder = "solid"
+vim.opt.undofile = true
+vim.opt.undodir = vim.fn.expand("/tmp/.undodir")
 vim.cmd("syntax on")
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
-vim.opt.ruler = true
-vim.opt.mouse = "a"
-vim.opt.list = true
+vim.opt.expandtab = true  -- Reemplazar tab con espacios
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.cmd("filetype plugin indent on")
 vim.opt.termguicolors = true
-vim.opt.showmode = false
-vim.opt.foldcolumn = "2"
-vim.opt.wrap = false  -- no hacer salto de linea al llegar al final de la pantalla
+-- vim.opt.wrap = false  -- no hacer salto de linea al llegar al final de la pantalla
+vim.opt.list = true
 vim.opt.listchars = {
   trail = " ",  -- Espacios al final de línea
   tab = "> ",  -- tabs
@@ -81,9 +79,6 @@ map("n", "<leader>w", ":silent w<CR>", opts)
 map("n", "<C-k>", "3<C-y>", opts)
 map("n", "<C-j>", "3<C-e>", opts)
 
--- Enviar cursor al centro
-map("n", "<leader>z", ":call cursor(line('w0') + (winheight(0)/2), col('.'))<CR>", { silent = true })
-
 -- Final de linea en insertar
 map('i', '<S-Tab>', '<Esc>A')
 
@@ -115,6 +110,22 @@ map("n", "<C-ScrollWheelDown>", "8zl")
 
 -- Portapapeles
 vim.keymap.set("v", "<C-c>", '"+y', { desc = "Copiar al portapapeles" }) 
+
+
+-- toggle LSP
+local lsp_enabled = true
+
+vim.keymap.set("n", "<leader>l", function()
+    lsp_enabled = not lsp_enabled
+
+    if lsp_enabled then
+        vim.lsp.enable(vim.api.nvim_get_option_value("filetype", {}), true)
+        print("LSP enabled")
+    else
+        vim.lsp.stop_client(vim.lsp.get_clients())
+        print("LSP disabled")
+    end
+end, { desc = "Toggle LSP" })
 
 ------------------------------------------------------------
 -- Tema y colores

@@ -18,8 +18,10 @@ current=$(<"$current_file")
 
 if [[ $current == "dark" ]];then
 	theme="light"
+	gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
 else
 	theme="dark"
+	gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 fi
 
 echo "$theme" > "$current_file"

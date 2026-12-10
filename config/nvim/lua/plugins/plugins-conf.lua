@@ -48,21 +48,6 @@ blink.setup({
 	},
 })
 
--- fzf
-local fzf = require("fzf-lua")
-fzf.setup({
-	winopts = {
-		border = "solid",
-		fullscreen = true,
-		preview = {
-			border = "solid",
-			winopts = {
-				number = false,
-			},
-		},
-	},
-})
-
 -- Oil
 require("oil").setup({
 	confirmation = {
