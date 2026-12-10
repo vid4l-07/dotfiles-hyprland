@@ -1,11 +1,11 @@
-default-timeout=3000
+default-timeout=2500
 layer=top
 margin=10
 padding=10
 font=JetBrainsMono 12
 border-radius=8
 border-size=1
-border-color=#29262e
+border-color=#383542
 background-color=#16141a
 text-color=#8b8792
 icons=true
