@@ -1,181 +1,228 @@
 // icons: https://fontawesome.com/search
 {
-	"reload_style_on_change": true,
-	"layer": "top",
-	"position": "top",
-	"mod": "dock",
-	// "exclusive": false,
-	"passthrough": false,
-	"gtk-layer-shell": true,
-	"height": 10,
-	"modules-left": [
-		"hyprland/workspaces",
-		"custom/target",
-	],
-		// "custom/spotify",
-		"modules-center": [
-			"custom/theme"
-		],
-		"modules-right": [
-			"network",
-			"bluetooth",
-			"battery",
-		// "backlight",
-		// "pulseaudio",
-		"clock",
-		// "custom/hide",
-		// "custom/power",
-		"hyprland/language",
-		],
+    "reload_style_on_change": true,
+    "layer": "top",
+    "position": "top",
+    "mod": "dock",
+    // "exclusive": false,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "height": 10,
+    "modules-left": [
+        "cpu",
+        "memory",
+        "temperature",
+        "disk",
+        "systemd-failed-units",
+        "custom/target",
+    ],
+    "modules-center": [
+        "custom/theme"
+    ],
+    "modules-right": [
+        "network",
+        "bluetooth",
+        "battery",
+        "clock",
+        // "custom/power",
+        "hyprland/language",
+    ],
 
-		"hyprland/workspaces": {
-			"on-click": "activate",
-			"format": "{icon}",
-			"format-icons": {
-				"default": "",
-			},
-			"persistent-workspaces": {
-				"1": [],
-				"2": [],
-				"3": [],
-				"4": [],
-				"5": [],
-			}
-		},
-		"hyprland/window": {
-			"format": "{}"
-		},
+    "hyprland/workspaces": {
+        "on-click": "activate",
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+        },
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+        }
+    },
+    "hyprland/window": {
+        "format": "{}"
+    },
 
-		"hyprland/language": {
-			"format": "{}",
-			"tooltip": false,
-			"format-es": "es",
-			"format-en": "en",
-		},
+    "hyprland/language": {
+        "format": "{}",
+        "tooltip": false,
+        "format-es": "es",
+        "format-en": "en",
+    },
 
-		"custom/hide":{
-			"format": "",
-			"tooltip": false,
-			"exec": "bash $HOME/.config/waybar/scripts/auto-hide.sh",
-		},
-		"custom/spotify":{
-			"format": " {text}",
-			"tooltip": false,
-			"exec": "/bin/bash $HOME/.config/waybar/scripts/spotify_image.sh",
-			"interval": 3,
-			"on-click": "flatpak run com.spotify.Client",
-		},
+    "custom/hide":{
+        "format": "",
+        "tooltip": false,
+        "exec": "bash $HOME/.config/waybar/scripts/auto-hide.sh",
+    },
+    "custom/spotify":{
+        "format": " {text}",
+        "tooltip": false,
+        "exec": "/bin/bash $HOME/.config/waybar/scripts/spotify_image.sh",
+        "interval": 3,
+        "on-click": "flatpak run com.spotify.Client",
+    },
 
-		"custom/theme":{
-			"format": "{text}",
-			"tooltip": false,
-			"exec": "/bin/cat $HOME/.config/waybar/scripts/theme.txt",
-			"interval": 3,
-			"on-click": "$HOME/.config/theme/toggle.sh",
-		},
+    "custom/theme":{
+        "format": "{text}",
+        "tooltip": false,
+        "exec": "/bin/cat $HOME/.config/waybar/scripts/theme.txt",
+        "interval": 3,
+        "on-click": "$HOME/.config/theme/toggle.sh",
+    },
 
-		"custom/target":{
-			"format": "{text}",
-			"tooltip": false,
-			"exec": "/bin/cat /tmp/target 2>/dev/null",
-			"interval": 5,
-			"on-click": "echo -n \"$(/bin/cat /tmp/target 2>/dev/null)\" | wl-copy",
-		},
-		"clock": {
-			"interval": 60,
-			"max-length": 25,
-			"tooltip": false,
-			"format": "{:%H:%M}",
-			"format-alt": "{:%a %d - %b - %Y}",
-		},
+    "custom/target":{
+        "format": "{text}",
+        "tooltip": false,
+        "exec": "/bin/cat /tmp/target 2>/dev/null",
+        "interval": 5,
+        "on-click": "echo -n \"$(/bin/cat /tmp/target 2>/dev/null)\" | wl-copy",
+    },
+    "clock": {
+        "interval": 60,
+        "max-length": 25,
+        "tooltip": false,
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d - %b - %Y}",
+    },
 
-		"backlight": {
-			"device": "intel_backlight",
-			"format": "{icon} {percent}%",
-			"format-icons": [
-				"󰃞",
-				"󰃟",
-				"󰃠"
-			],
-			"on-scroll-up": "brightnessctl -q set 1%+",
-			"on-scroll-down": "brightnessctl -q set 1%-"
-		},
-		"battery": {
-			"states": {
-				"good": 95,
-				"warning": 40,
-				"critical": 30
-			},
-			"format": "{icon} {capacity}%",
-			"format-charging": " {capacity}%",
-			"format-plugged": " {capacity}%",
-			"format-alt": "{icon} {time}",
-			"format-icons": [
-				"󰂎 ",
-				"󰁺 ",
-				"󰁻 ",
-				"󰁼 ",
-				"󰁽 ",
-				"󰁾 ",
-				"󰁿 ",
-				"󰂀 ",
-				"󰂁 ",
-				"󰂂 ",
-				"󰁹 "
-			]
-		},
-		"pulseaudio": {
-			"format": "{icon} {volume}%",
-			"tooltip": false,
-		// "format-muted": "  Muted",
-		"format-muted": "Muted",
-		"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-		"on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
-		"on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%",
-		"scroll-step": 100,
-		"format-icons": {
-			"headphone": "",
-			"hands-free": "",
-			"headset": "",
-			"phone": "",
-			"portable": "",
-			"car": "",
-			"default": [
-				"  ",
-				"  ",
-				"  "
-			]
-		}
-		},
-		"network": {
-			"format-wifi": " ",
-			"format-ethernet": "{ipaddr}/{cidr}",
-			"tooltip-format": "{essid} - {ifname} via {gwaddr}",
-			"format-linked": "{ifname} (No IP)",
-		// "format-disconnected": "Disconnected ⚠",
-		"format-disconnected": "󰖪 ",
-		"format-alt": "{essid} {ipaddr}"
-		},
-		"bluetooth": {
-			"format": " {status}",
-			"format-disabled": "", // an empty format will hide the module
-			"format-connected": " {num_connections}",
-			"tooltip-format": "{device_alias}",
-			"tooltip-format-connected": " {device_enumerate}",
-			"tooltip-format-enumerate-connected": "{device_alias}",
-		"on-click": "/bin/bash $HOME/.config/hypr/scripts/float.sh -w 800 -h 600 -c '$HOME/.config/waybar/scripts/bluetui'"
-		},
-		"custom/power": {
-			"format" : "",
-			"tooltip": false,
-			"menu": "on-click",
-			"menu-file": "~/.config/waybar/powermenu.xml",
-			"menu-actions": {
-				"shutdown": "shutdown",
-				"reboot": "reboot",
-				"lock": "hyprlock",
-				"logout": "hyprctl dispatch exit",
-			},
-		},
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": [
+            "󰃞",
+            "󰃟",
+            "󰃠"
+        ],
+        "on-scroll-up": "brightnessctl -q set 1%+",
+        "on-scroll-down": "brightnessctl -q set 1%-"
+    },
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 40,
+            "critical": 30
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{icon} {time}",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ]
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "tooltip": false,
+        "format-muted": "Muted",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%",
+        "scroll-step": 100,
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "  ",
+                "  ",
+                "  "
+            ]
+        }
+    },
+    "network": {
+        "format-wifi": " ",
+        "format-ethernet": "{ipaddr}/{cidr}",
+        "tooltip-format": "{essid} - {ifname} via {gwaddr}",
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "󰖪 ",
+        "format-alt": "{essid} {ipaddr}"
+    },
+    "bluetooth": {
+        "format": "󰂯 {status}",
+        "format-disabled": "", // an empty format will hide the module
+        "format-connected": " {num_connections}",
+        "tooltip-format": "{device_alias}",
+        "tooltip-format-connected": " {device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "/bin/bash $HOME/.config/hypr/scripts/float.sh -w 800 -h 600 -c '$HOME/.config/waybar/scripts/bluetui'"
+    },
+    "custom/power": {
+        "format" : "",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/powermenu.xml",
+        "menu-actions": {
+            "shutdown": "shutdown",
+            "reboot": "reboot",
+            "lock": "hyprlock",
+            "logout": "hyprctl dispatch exit",
+        },
+    },
+    "cpu": {
+        "interval": 2,
+        "format": " {usage}%",
+        "tooltip": true,
+        "on-click": "/bin/bash $HOME/.config/hypr/scripts/float.sh -w 800 -h 600 -c 'top'",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
 
+    "memory": {
+        "interval": 2,
+        "format": " {used:.1f}GB",
+        "tooltip-format": "RAM: {used:.2f}/{total:.2f} GiB\nSwap: {swapUsed:.2f}/{swapTotal:.2f} GiB",
+        "on-click": "/bin/bash $HOME/.config/hypr/scripts/float.sh -w 800 -h 600 -c 'top'",
+        "states": {
+            "warning": 75,
+            "critical": 90
+        }
+    },
+
+    "temperature": {
+        "interval": 5,
+        "format": " {temperatureC}°C",
+        "warning-threshold": 75,
+        "critical-threshold": 90
+    },
+
+    "disk": {
+        "interval": 30,
+        "path": "/",
+        "format": " {percentage_used}%",
+        "format-alt": " {used}/{total} Free: {free}",
+        "states": {
+            "warning": 80,
+            "critical": 95
+        }
+    },
+
+    "systemd-failed-units": {
+        "format": " {nr_failed}",
+        "format-ok": "",
+        "hide-on-ok": true,
+        "system": true,
+        "user": true,
+        "format-alt": "System: {nr_failed_system} | User: {nr_failed_user}",
+        "on-click": "/bin/bash $HOME/.config/hypr/scripts/float.sh -w 700 -h 600 -c 'systemctl --failed'",
+    },
 }
+

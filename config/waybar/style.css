@@ -11,7 +11,7 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: "JetBrains Mono";
+    font-family: "JetBrains Mono Nerd Font";
     font-weight: bold;
     font-size: 13px;
     min-height: 0;
@@ -56,6 +56,12 @@ window#waybar {
     /* border-radius: 5px; */
 }
 
+#cpu {
+    margin-left: 10px;
+    padding-right: 5px;
+    padding-left: 5px;
+}
+
 #language,
 #custom-wallpaper,
 #custom-power,
@@ -67,13 +73,25 @@ window#waybar {
 #bluetooth,
 #workspaces,
 #tray,
+#cpu,
+#memory,
+#temperature,
+#disk,
+#systemd-failed-units,
 #backlight {
     background: @bg2;
     opacity: 0.8;
-    padding: 0px 6px;
-    /* margin-top: 5px; */
-	/* margin-bottom: 5px; */
+    padding: 0px 7px;
 }
+
+#cpu,
+#memory,
+#temperature,
+#disk,
+#systemd-failed-units {
+    color: @txt;
+}
+
 
 #language {
 	color: @txt;
@@ -116,7 +134,6 @@ window#waybar {
 #clock {
     color: @fg;
     border-radius: 10px 10px 10px 10px;
-	/* margin-right: 6px; */
     border-right: 0px;
 }
 
@@ -130,7 +147,7 @@ window#waybar {
 #bluetooth {
     color: @fg;
     border-radius: 0px 10px 10px 0px;
-    margin-right: 10px
+    margin-right: 4px
 } 
 
 #pulseaudio {
