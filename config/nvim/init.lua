@@ -1,13 +1,9 @@
 ------------------------------------------------------------
 -- Opciones generales
 ------------------------------------------------------------
-if vim.fn.has("win32") == 1 then  -- windows -> powershell ; linux -> bash
-	vim.opt.shell = "powershell"
-else
-	vim.opt.shell = "/bin/bash"
-end
 
 -- vim.o.winborder = "rounded"
+vim.opt.shell = "/bin/bash"
 vim.o.winborder = "solid"
 vim.opt.undofile = true
 vim.opt.undodir = vim.fn.expand("/tmp/.undodir")
@@ -18,6 +14,7 @@ vim.opt.expandtab = true  -- Reemplazar tab con espacios
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.termguicolors = true
+vim.opt.cursorline = true
 -- vim.opt.wrap = false  -- no hacer salto de linea al llegar al final de la pantalla
 vim.opt.list = true
 vim.opt.listchars = {
