@@ -38,8 +38,8 @@ icons[dark]=""
 icons[light]=""
 
 declare -A wallpapers
-wallpapers[dark]="$HOME/.config/wallpapers/1.jpeg"
-wallpapers[light]="$HOME/.config/wallpapers/11.jpg"
+wallpapers[dark]="$HOME/.config/wallpapers/01.jpeg"
+wallpapers[light]="$HOME/.config/wallpapers/07.jpg"
 
 declare -A vimthemes
 vimthemes[dark]="smoke"
