@@ -53,12 +53,24 @@ window#waybar {
 #workspaces button:hover {
 	color: @txt;
 	border-color: @bg2;
-    /* border-radius: 5px; */
 }
 
-#cpu {
+/* #cpu { */
+/*     margin-left: 10px; */
+/*     padding-right: 5px; */
+/*     padding-left: 5px; */
+/* } */
+
+#workspaces.focus button {
+    padding: 0;
+    margin: 0;
+	border: none;
+	background: @bg2;
+    color: @txt;
+}
+#workspaces.focus {
     margin-left: 10px;
-    padding-right: 5px;
+    padding-right: 4px;
     padding-left: 5px;
 }
 

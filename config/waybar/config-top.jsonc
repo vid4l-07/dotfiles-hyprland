@@ -9,6 +9,7 @@
     "gtk-layer-shell": true,
     "height": 10,
     "modules-left": [
+        "hyprland/workspaces#focus",
         "cpu",
         "memory",
         "temperature",
@@ -42,6 +43,19 @@
             "5": [],
         }
     },
+    
+    "hyprland/workspaces#focus": {
+        "format": "{icon}",
+        "format-icons": {
+            "active": "●",
+            "default": "○"
+        },
+        "all-outputs": false,
+        "active-only": true,
+        "on-click": "",
+        "tooltip": false
+    },
+
     "hyprland/window": {
         "format": "{}"
     },
